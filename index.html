@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Професійний рюкзак — STEM-гра</title>
+<style>
+:root{--navy:#183b56;--teal:#168a83;--paper:#f6fafc;--ink:#294354;--muted:#6d8190;--line:#d9e5eb;--gold:#f2bd55}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#eaf5f7,#f7f9fc 55%,#fff5e8);font-family:Arial,"DejaVu Sans",sans-serif;color:var(--ink)}
+header{background:var(--navy);color:white;padding:22px 18px 18px;text-align:center;box-shadow:0 4px 16px #17365022}
+header .tag{font-size:12px;letter-spacing:1.5px;color:#bde6df;font-weight:bold}
+h1{margin:8px 0 5px;font-size:clamp(25px,4vw,38px)}header p{margin:0;color:#e2edf2;font-size:15px}
+main{max-width:1180px;margin:20px auto;padding:0 16px 30px}
+.topbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:white;border:1px solid var(--line);border-radius:16px;padding:13px 16px;box-shadow:0 5px 18px #1736500b}
+.progress-wrap{flex:1;min-width:180px}.progress-label{display:flex;justify-content:space-between;font-size:13px;font-weight:bold;margin-bottom:7px}.bar{height:10px;background:#eaf0f3;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#1a9b8c,#72c9a4);transition:width .25s}
+button{font:inherit;cursor:pointer;border:0}.soft{background:#edf5f7;color:var(--navy);padding:10px 14px;border-radius:11px;font-weight:bold}.soft:hover{background:#dcecef}
+.layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr);gap:18px;margin-top:18px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 7px 22px #1736500a}
+.panel h2{margin:0 0 5px;font-size:20px;color:var(--navy)}.hint{margin:0 0 15px;color:var(--muted);font-size:13px;line-height:1.45}
+.categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.cat{display:flex;align-items:center;gap:10px;text-align:left;background:#f7fafb;border:1.5px solid #e3ebef;border-radius:13px;padding:11px 12px;min-height:66px;transition:.15s}
+.cat:hover{border-color:#8fc9c3;transform:translateY(-1px)}.cat.active{background:#eaf7f4;border-color:var(--teal);box-shadow:0 0 0 2px #168a8318}.cat .emoji{font-size:27px;width:34px;text-align:center}.cat strong{display:block;font-size:14px}.cat small{color:var(--muted);font-size:11px}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.item{background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:12px 9px;min-height:83px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;color:var(--ink);font-weight:bold;font-size:13px;transition:.15s}
+.item .ico{font-size:27px}.item:hover{border-color:#8fc9c3;transform:translateY(-2px)}.item.selected{background:#e9f7f2;border-color:#259b7d;color:#176c5b}.item.selected:after{content:"✓ У рюкзаку";font-size:10px;color:#168a65}
+.item:disabled{opacity:.5;cursor:default;transform:none}
+.empty{grid-column:1/-1;border:1px dashed #cbd9df;border-radius:13px;padding:24px;text-align:center;color:var(--muted);background:#fafcfd}
+.backpack{position:relative;background:linear-gradient(160deg,#fff8e9,#fff);border:1px solid #f0dfbb;border-radius:16px;padding:16px;margin-top:14px}
+.bag-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.bag-title{font-weight:bold;color:#7b5720}.count{background:#f9e8c4;color:#805b1f;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:bold}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.slot{min-height:68px;border:1px dashed #d8c79f;border-radius:10px;background:#fffdf8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5px;font-size:10px;color:#8b8069}.slot .ico{font-size:22px}.slot.filled{border:1px solid #e6c982;background:#fff7e5;color:#6c5125}
+.feedback{margin-top:12px;min-height:42px;border-radius:11px;padding:11px 12px;background:#f1f6f8;font-size:13px;line-height:1.4}.feedback.good{background:#e8f7ee;color:#216b46}.feedback.warn{background:#fff3dd;color:#875b17}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.primary{background:var(--teal);color:white;padding:11px 15px;border-radius:11px;font-weight:bold}.primary:hover{background:#11766f}.primary:disabled{opacity:.45;cursor:not-allowed}
+.secondary{background:#edf2f5;color:var(--navy);padding:11px 15px;border-radius:11px;font-weight:bold}
+.nextbox{margin-top:16px;padding:14px;border-radius:14px;background:#f1f7fb;border:1px solid #dce9f0}.nextbox strong{color:var(--navy)}.nextbox p{font-size:13px;color:var(--muted);margin:5px 0 0;line-height:1.4}
+footer{text-align:center;color:#81929d;font-size:12px;padding:18px}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.categories{grid-template-columns:repeat(2,minmax(0,1fr))}.slots{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:430px){.categories{grid-template-columns:1fr}.items{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="tag">STEM • ПРОФЕСІЇ МОГО РЕГІОНУ</div><h1>🎒 Професійний рюкзак</h1><p>Обери професію та збери для неї 5 необхідних речей!</p></header>
+<main>
+ <div class="topbar">
+  <div class="progress-wrap"><div class="progress-label"><span>Твій маршрут професій</span><span id="progressText">0 із 20</span></div><div class="bar"><span id="progressBar"></span></div></div>
+  <button class="soft" id="randomBtn">🎲 Обрати професію навмання</button>
+  <button class="soft" id="resetAll">↻ Почати спочатку</button>
+ </div>
+ <div class="layout">
+  <section class="panel">
+   <h2>1. Обери професію</h2><p class="hint">Розглянь список і натисни на професію, для якої збиратимеш рюкзак.</p>
+   <div class="categories" id="categories"></div>
+  </section>
+  <section class="panel">
+   <h2>2. Наповни рюкзак</h2><p class="hint" id="itemHint">Спочатку обери професію зліва. Потім натисни на 5 речей, які потрібні фахівцю.</p>
+   <div class="items" id="items"><div class="empty">🧭 Тут з’являться предмети для обраної професії.</div></div>
+   <div class="backpack">
+    <div class="bag-top"><div class="bag-title">🎒 МІЙ РЮКЗАК</div><div class="count" id="bagCount">0 / 5 речей</div></div>
+    <div class="slots" id="slots">
+     <div class="slot">＋<br>Місце 1</div><div class="slot">＋<br>Місце 2</div><div class="slot">＋<br>Місце 3</div><div class="slot">＋<br>Місце 4</div><div class="slot">＋<br>Місце 5</div>
+    </div>
+   </div>
+   <div class="feedback" id="feedback" aria-live="polite">💡 Підказка: у рюкзаку має бути рівно 5 предметів, потрібних для цієї професії.</div>
+   <div class="actions"><button class="primary" id="checkBtn" disabled>Перевірити рюкзак</button><button class="secondary" id="clearBtn">Очистити</button><button class="primary" id="nextBtn" hidden>Наступна професія →</button></div>
+   <div class="nextbox"><strong>💬 Подумай як STEM-дослідник</strong><p id="reflection">Які знання, технології або інструменти допомагають людям виконувати цю роботу?</p></div>
+  </section>
+ </div>
+</main>
+<footer>Навчайся граючи • Професії навколо нас • STEM, 6 клас</footer>
+<script>
+const jobs = [
+ {name:"Перукар",emoji:"💇",field:"Сфера послуг",items:[["✂️","Ножиці"],["🪮","Гребінець"],["💨","Фен"],["🧴","Шампунь"],["✨","Лак для волосся"]],distractors:[["🔬","Мікроскоп"],["🔧","Гайковий ключ"],["🩺","Стетоскоп"]]},
+ {name:"Лікар",emoji:"🩺",field:"Медицина",items:[["🩺","Стетоскоп"],["🌡️","Термометр"],["🧤","Медичні рукавички"],["🩹","Пластир"],["💉","Шприц"]],distractors:[["🪮","Гребінець"],["🎨","Пензлик"],["🔨","Молоток"]]},
+ {name:"Учитель",emoji:"👩‍🏫",field:"Освіта",items:[["📚","Підручники"],["🖊️","Маркер / ручка"],["📋","Журнал"],["💻","Ноутбук"],["🖍️","Крейда / маркери для дошки"]],distractors:[["🩺","Стетоскоп"],["🪚","Пилка"],["🥄","Кухонна ложка"]]},
+ {name:"Пожежник-рятувальник",emoji:"🧑‍🚒",field:"Безпека",items:[["🧯","Вогнегасник"],["🪖","Захисна каска"],["🧥","Вогнезахисний одяг"],["🧤","Захисні рукавиці"],["🪓","Пожежний інструмент"]],distractors:[["🪮","Гребінець"],["📐","Лінійка"],["🎻","Скрипка"]]},
+ {name:"Поліцейський",emoji:"👮",field:"Безпека і правопорядок",items:[["📻","Рація"],["🦺","Світловідбивний жилет"],["🔦","Ліхтарик"],["📓","Службовий блокнот"],["🚨","Сигнальний маячок"]],distractors:[["🍳","Пательня"],["🧪","Пробірка"],["🪡","Голка"]]},
+ {name:"Кухар",emoji:"👨‍🍳",field:"Харчова промисловість",items:[["🔪","Кухарський ніж"],["🥄","Ложка"],["🍳","Пательня"],["🧑‍🍳","Кухарський фартух"],["⚖️","Кухонні ваги"]],distractors:[["🩺","Стетоскоп"],["📏","Рулетка"],["🪛","Викрутка"]]},
+ {name:"Пекар",emoji:"🥐",field:"Харчова промисловість",items:[["🥣","Миска для тіста"],["⚖️","Ваги"],["🌾","Борошно"],["🧤","Рукавиці для печі"],["🥖","Деко для випікання"]],distractors:[["🔭","Телескоп"],["🧯","Вогнегасник"],["🪮","Гребінець"]]},
+ {name:"Будівельник",emoji:"👷",field:"Будівництво",items:[["🪖","Каска"],["🔨","Молоток"],["📏","Рулетка"],["🦺","Захисний жилет"],["🧤","Робочі рукавиці"]],distractors:[["🩺","Стетоскоп"],["🎤","Мікрофон"],["🧴","Шампунь"]]},
+ {name:"Архітектор",emoji:"📐",field:"Будівництво і проєктування",items:[["📐","Лінійка / косинець"],["📏","Масштабна лінійка"],["✏️","Олівець"],["📒","Ескізний блокнот"],["💻","Комп’ютер із програмою проєктування"]],distractors:[["🧯","Вогнегасник"],["🥄","Ложка"],["🩹","Пластир"]]},
+ {name:"Водій автобуса",emoji:"🚌",field:"Транспорт",items:[["🔑","Ключі від автобуса"],["🪪","Водійське посвідчення"],["🗺️","Маршрутна схема"],["🕶️","Сонцезахисні окуляри"],["🧰","Набір для дрібного ремонту"]],distractors:[["🪮","Гребінець"],["🧪","Пробірка"],["🎨","Палітра"]]},
+ {name:"Фермер",emoji:"👩‍🌾",field:"Сільське господарство",items:[["🚜","Трактор"],["🌱","Насіння"],["🧤","Робочі рукавиці"],["💧","Обприскувач / полив"],["🌾","Інструмент для збирання врожаю"]],distractors:[["🩺","Стетоскоп"],["🎬","Камера"],["📚","Нотний зошит"]]},
+ {name:"Ветеринар",emoji:"🐾",field:"Ветеринарія",items:[["🩺","Стетоскоп"],["🌡️","Термометр"],["🧤","Медичні рукавички"],["💉","Шприц"],["🐕","Переноска для тварин"]],distractors:[["🔨","Молоток"],["🪮","Гребінець для перукаря"],["📐","Косинець"]]},
+ {name:"Програміст",emoji:"👩‍💻",field:"ІТ і технології",items:[["💻","Ноутбук"],["⌨️","Клавіатура"],["🖱️","Комп’ютерна миша"],["🎧","Навушники"],["📓","Блокнот для ідей"]],distractors:[["🧯","Вогнегасник"],["🥣","Миска"],["🪚","Пилка"]]},
+ {name:"Фотограф",emoji:"📸",field:"Медіа і творчість",items:[["📷","Фотоапарат"],["🔍","Об’єктив"],["💡","Освітлювач"],["💾","Карта пам’яті"],["🦵","Штатив"]],distractors:[["🩺","Стетоскоп"],["🍳","Пательня"],["🪓","Сокира"]]},
+ {name:"Журналіст",emoji:"📰",field:"Медіа і комунікації",items:[["🎙️","Мікрофон"],["📱","Смартфон"],["🎧","Навушники"],["📓","Нотатник"],["📷","Камера для репортажу"]],distractors:[["🔨","Молоток"],["🧯","Вогнегасник"],["🥄","Ложка"]]},
+ {name:"Електрик",emoji:"⚡",field:"Енергетика",items:[["🪛","Ізольована викрутка"],["🔧","Плоскогубці"],["⚡","Тестер напруги"],["🧤","Захисні рукавиці"],["🪖","Захисна каска"]],distractors:[["🪮","Гребінець"],["🎨","Пензлик"],["🥣","Миска"]]},
+ {name:"Інженер",emoji:"⚙️",field:"Промисловість і техніка",items:[["📐","Креслярські інструменти"],["💻","Комп’ютер"],["📏","Вимірювальна рулетка"],["🧰","Набір інструментів"],["📒","Технічний записник"]],distractors:[["🩺","Стетоскоп"],["🍳","Пательня"],["🪮","Гребінець"]]},
+ {name:"Науковець-біолог",emoji:"🔬",field:"Наука і дослідження",items:[["🔬","Мікроскоп"],["🧪","Пробірки"],["🧤","Лабораторні рукавички"],["🥼","Лабораторний халат"],["📓","Лабораторний журнал"]],distractors:[["🔨","Молоток"],["🎤","Мікрофон"],["🪮","Гребінець"]]},
+ {name:"Еколог",emoji:"🌿",field:"Охорона довкілля",items:[["🧪","Ємності для проб води"],["🌡️","Термометр"],["🔍","Лупа"],["🧤","Захисні рукавички"],["📋","Планшет для записів"]],distractors:[["🍳","Пательня"],["🎻","Скрипка"],["🪮","Гребінець"]]},
+ {name:"Дизайнер одягу",emoji:"🧵",field:"Легка промисловість і мода",items:[["✂️","Кравецькі ножиці"],["🧵","Нитки"],["📏","Сантиметрова стрічка"],["🪡","Голки"],["🧷","Булавки"]],distractors:[["🩺","Стетоскоп"],["🧯","Вогнегасник"],["🔭","Телескоп"]]}
+];
+let current=-1, selected=[], completed=new Set(), checked=false;
+const $=id=>document.getElementById(id);
+function renderCats(){
+ $('categories').innerHTML=jobs.map((j,i)=>`<button class="cat ${current===i?'active':''}" data-i="${i}"><span class="emoji">${j.emoji}</span><span><strong>${j.name}</strong><small>${j.field}</small></span></button>`).join('');
+ document.querySelectorAll('.cat').forEach(b=>b.addEventListener('click',()=>choose(+b.dataset.i)));
+ $('progressText').textContent=`${completed.size} із 20`; $('progressBar').style.width=(completed.size/20*100)+'%';
+}
+function choose(i){
+ current=i;selected=[];checked=false;renderCats();renderItems();renderBag();
+ $('feedback').className='feedback';$('feedback').textContent=`🎯 Завдання: збери 5 речей, які потрібні професії «${jobs[i].name}». Серед карток є зайві предмети!`;
+ $('itemHint').textContent=`Професія: ${jobs[i].emoji} ${jobs[i].name} • ${jobs[i].field}. Обери рівно 5 потрібних предметів.`;
+ $('reflection').textContent=`Які знання, технології або інструменти допомагають ${jobs[i].name.toLowerCase()} виконувати свою роботу?`;
+}
+function renderItems(){
+ if(current<0)return;
+ let all=[...jobs[current].items,...jobs[current].distractors].sort((a,b)=>0); // keep predictable order
+ $('items').innerHTML=all.map((it,i)=>`<button class="item ${selected.includes(i)?'selected':''}" data-i="${i}" ${selected.length>=5&&!selected.includes(i)?'disabled':''}><span class="ico">${it[0]}</span><span>${it[1]}</span></button>`).join('');
+ document.querySelectorAll('.item').forEach(b=>b.addEventListener('click',()=>toggle(+b.dataset.i)));
+}
+function renderBag(){
+ const correct=current<0?[]:[...jobs[current].items,...jobs[current].distractors];
+ $('slots').innerHTML=Array.from({length:5},(_,i)=>selected[i]!==undefined?`<div class="slot filled"><span class="ico">${correct[selected[i]][0]}</span><span>${correct[selected[i]][1]}</span></div>`:`<div class="slot">＋<br>Місце ${i+1}</div>`).join('');
+ $('bagCount').textContent=`${selected.length} / 5 речей`;
+ $('checkBtn').disabled=selected.length!==5||checked;
+}
+function toggle(i){if(checked)return;if(selected.includes(i))selected=selected.filter(x=>x!==i);else if(selected.length<5)selected.push(i);renderItems();renderBag();}
+function check(){
+ if(selected.length!==5)return;
+ checked=true;
+ const right=selected.filter(i=>i<5).length;
+ renderItems();renderBag();
+ if(right===5){
+  completed.add(current);renderCats();
+  $('feedback').className='feedback good';$('feedback').textContent='🎉 Чудово! Усі 5 предметів підібрано правильно. Ти зібрав / зібрала професійний рюкзак!';
+  $('nextBtn').hidden=false;
+ }else{
+  checked=false;renderItems();renderBag();
+  $('feedback').className='feedback warn';$('feedback').textContent=`Майже вдалося! Правильних предметів: ${right} із 5. Переглянь вибір і спробуй ще раз.`;
+ }
+}
+function clearBag(){selected=[];checked=false;renderItems();renderBag();$('nextBtn').hidden=true;$('feedback').className='feedback';$('feedback').textContent='Рюкзак порожній. Спробуй зібрати 5 потрібних речей!';}
+$('checkBtn').addEventListener('click',check);
+$('clearBtn').addEventListener('click',clearBag);
+$('nextBtn').addEventListener('click',()=>{
+ let next=jobs.findIndex((j,i)=>!completed.has(i));
+ if(next<0){$('feedback').className='feedback good';$('feedback').textContent='🏆 Вітаємо! Ти дослідив / дослідила всі 20 професій!';$('nextBtn').hidden=true;return;}
+ choose(next);
+});
+$('randomBtn').addEventListener('click',()=>{let pool=jobs.map((j,i)=>i).filter(i=>!completed.has(i));choose(pool.length?pool[Math.floor(Math.random()*pool.length)]:Math.floor(Math.random()*jobs.length));});
+$('resetAll').addEventListener('click',()=>{completed.clear();choose(-1);renderCats();$('items').innerHTML='<div class="empty">🧭 Тут з’являться предмети для обраної професії.</div>';$('itemHint').textContent='Спочатку обери професію зліва. Потім натисни на 5 речей, які потрібні фахівцю.';$('slots').innerHTML=Array.from({length:5},(_,i)=>`<div class="slot">＋<br>Місце ${i+1}</div>`).join('');$('bagCount').textContent='0 / 5 речей';$('feedback').className='feedback';$('feedback').textContent='💡 Підказка: у рюкзаку має бути рівно 5 предметів, потрібних для цієї професії.';$('nextBtn').hidden=true;});
+renderCats();
+</script>
+</body></html>
